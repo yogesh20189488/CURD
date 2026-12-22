@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>Forms</title>
+    </head>
+    <body>
+        <h1 align="center">Calculate Churn Rate</h1>
+        <h3 align="center">Yogesh Bala Guru.M-(26018320)</h3>
+        <form method="post">
+            {% csrf_token %}
+            <label>Initial customer:</label>
+            <input type="text" name="a" value="{{v}}"><br><br>
+            <label>Present customer:</label>
+            <input type="text" name="b" value="{{s}}"><br><br>
+            <input type="submit" value="Calculate"><br><br>
+            <label>Churn rate:</label>
+            <input type="text" value="{{ChurnRate}}">
+        </form>
+    </body>
+</html>

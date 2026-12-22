@@ -1,0 +1,5 @@
+from django.contrib import admin
+from django.urls import path
+from yooapp import views
+
+urlpatterns = [path('', views.churn_cal, name='churn_cal'),]

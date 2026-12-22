@@ -1,5 +1,5 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
-## Date:
+## Date:22/12/2026
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -18,12 +18,51 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+```
+html
+<html>
+    <head>
+        <title>Forms</title>
+    </head>
+    <body>
+        <h1 align="center">Calculate Churn Rate</h1>
+        <h3 align="center">Yogesh Bala Guru.M-(26018320)</h3>
+        <form method="post">
+            {% csrf_token %}
+            <label>Initial customer:</label>
+            <input type="text" name="a" value="{{v}}"><br><br>
+            <label>Present customer:</label>
+            <input type="text" name="b" value="{{s}}"><br><br>
+            <input type="submit" value="Calculate"><br><br>
+            <label>Churn rate:</label>
+            <input type="text" value="{{ChurnRate}}">
+        </form>
+    </body>
+</html>
+views.py
+from django.shortcuts import render
+def churn_cal(request):
+    v = float(request.POST.get('a', '0'))
+    s = float(request.POST.get('b', '0'))
+    ChurnRate = ((v-s)/v)*100 if request.method == 'POST' else 0
+    print("Initial customer =",v)
+    print("Present customer =",s)
+    print("ChurnRate =",ChurnRate)
+    return render(request, 'yooapp/math.html',{'v': v, 's': s, 'ChurnRate': ChurnRate})
+url.py
+from django.contrib import admin
+from django.urls import path
+from yooapp import views
 
+urlpatterns = [path('', views.churn_cal, name='churn_cal'),]
+```
 
 
 ## OUTPUT
-
-
+webpage:
+![alt text](image.png)
+web server:
+![alt text](<Screenshot (28).png>)
 
 ## RESULT
 
